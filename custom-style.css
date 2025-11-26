@@ -1,0 +1,237 @@
+/*
+Theme Name: Portfolio Jerome Haremza
+Description: Thème enfant OceanWP pour mon portfolio de développeur WordPress
+Author: Jerome Haremza
+Template: oceanwp
+Version: 1.0.0
+Text Domain: portfolio-jerome-haremza
+*/
+
+
+body {
+  background: #F9F6F2 !important;
+
+}
+
+.site-header,
+.site-footer {
+  background: #F9F6F2 !important;
+}
+
+
+/*
+   Layout
+ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================
+   Header
+============================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background: #F9F6F2;
+  box-shadow: 0 4px 24px rgba(199, 122, 102, 0.10), 0 1.5px 8px rgba(0,0,0,0.04);
+  border-bottom: 1px solid #eee;
+}
+ 
+
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+
+
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle-bar {
+  width: 28px;
+  height: 4px;
+  background: #C77A66;
+  border-radius: 2px;
+  display: block;
+}
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+}
+
+#primary-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#primary-menu li {
+  display: inline-block;
+}
+
+#primary-menu a {
+  font-family: 'Roboto', sans-serif;
+  color: #4A5568;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: font-weight 0.2s, color 0.2s;
+
+}
+#primary-menu a:hover {
+  font-weight: 900;
+}
+
+.custom-logo {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+/* ============================
+   Footer
+============================ */
+.site-footer {
+  background: #fff;
+  padding: 32px 0 16px 0;
+  text-align: center;
+  color: #4A5568;
+}
+
+.footer-separator {
+  border: none;
+  border-top: 2px solid #C77A66;
+  margin-bottom: 20px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-bas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #4A5568;
+}
+
+.footer-mentions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: inline;
+}
+
+.footer-mentions li {
+  display: inline;
+}
+
+.footer-bas .divider {
+  color: #C77A66;
+  margin: 0 6px;
+}
+
+.site-footer,
+.site-footer a,
+.footer-menu a,
+.footer-mentions a,
+.footer-bas,
+.footer-bas span {
+  font-family: 'Roboto', sans-serif;
+}
+
+.site-footer a,
+.footer-menu a,
+.footer-mentions a {
+  color: #C77A66;
+  text-decoration: none;
+  font-weight: 400;
+  transition: font-weight 0.2s, color 0.2s;
+}
+
+.site-footer a:hover,
+.footer-menu a:hover,
+.footer-mentions a:hover {
+  font-weight: 700; /* Gras au survol */
+  color: #C77A66;
+  text-decoration: none;
+}
+
+
+/* ============================
+   Responsive
+============================ */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  
+  .main-navigation {
+    display: none;
+  }
+  
+  .main-navigation.active {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+  
+  .main-navigation ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .main-navigation a {
+    display: block;
+    padding: 16px 24px;
+    border-bottom: 1px solid #eee;
+  }
+
+
+  .footer-bas {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    align-items: center;
+  }
+  .footer-mentions {
+    display: flex;          
+    flex-wrap: wrap;        
+    gap: 5px;
+    justify-content: center;
+    width: 100%;
+  }
+  .site-footer {
+    padding: 24px 0 12px 0;
+  }
+  .footer-separator {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}
