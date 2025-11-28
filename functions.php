@@ -84,48 +84,28 @@ add_action('wp_enqueue_scripts', function() {
 
 function projets_card_shortcode($atts) {
     $atts = shortcode_atts(array(
-        'nombre' => 6
+        'nombre' => 6,
     ), $atts);
-    
+
     $projets = new WP_Query(array(
-        'post_type' => 'projets',
+        'post_type'      => 'projets',
         'posts_per_page' => $atts['nombre'],
-        'post_status' => 'publish',
-        'orderby' => 'date',
-        'order' => 'DESC'
+        'post_status'    => 'publish',
+        'orderby'        => 'date',
+        'order'          => 'DESC',
     ));
-    
+
     ob_start();
     echo '<div class="projets-grid-accueil">';
+
     while ($projets->have_posts()) : $projets->the_post();
-        ?>
-        <div class="projet-card-horizontal">
-            <div class="projet-card-image">
-                <?php if (has_post_thumbnail()) : ?>
-                    <a href="<?php the_permalink(); ?>">
-                        <?php the_post_thumbnail('large'); ?>
-                    </a>
-                <?php endif; ?>
-            </div>
-            <div class="projet-card-content">
-                <h2 class="projet-card-title"><?php the_title(); ?></h2>
-                <div class="projet-card-description">
-                    <?php 
-                    $description = get_post_meta(get_the_ID(), 'description', true);
-                    $contexte = get_post_meta(get_the_ID(), 'contexte', true);
-                    if (!empty($description)) {
-                        echo wpautop($description);
-                    } elseif (!empty($contexte)) {
-                        echo wpautop($contexte);
-                    }
-                    ?>
-                </div>
-            </div>
-        </div>
-        <?php
+        
+        get_template_part('template-parts/projet-card');
     endwhile;
+
     echo '</div>';
     wp_reset_postdata();
+
     return ob_get_clean();
 }
 add_shortcode('projets_card', 'projets_card_shortcode');

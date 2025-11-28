@@ -6,22 +6,22 @@
     width: 85vw;
     max-width: 1200px;
     margin: 5vw auto;
-    font-family: "Inter", sans-serif;
+    font-family: "Roboto', sans-serif";
     line-height: 1.6;
 }
 
 /* Titre du projet */
 .projet-titre {
     text-align: center;
-    font-size: 42px;
+    font-size: 45px;
     font-weight: 700;
     margin-bottom: 3vw;
-    color: #3a3a3a;
+    color: #4A5568;
 }
 
-/* ==========
+/* =======
    GRILLE : 
-   ========== */
+   =======*/
 
 .projet-grid {
     display: grid;
@@ -41,7 +41,7 @@
 .projet-image-secondaire img {
     width: 100%;
     height: auto;
-    border-radius: 0.8vw;
+    border-radius: 1.8vw;
     box-shadow: 0 0.4vw 1vw rgba(0,0,0,0.1);
 }
 
@@ -141,7 +141,7 @@
     text-decoration: none;
     border-radius: 50px;
     transition: all 0.3s ease;
-    box-shadow: 0 0.3vw 0.8vw rgba(0,0,0,0.15);
+    box-shadow: 0 0.3vw 0.8vw rgba(0, 0, 0, 0.066);
     flex: 1;
 }
 
@@ -159,7 +159,7 @@
 .btn-github:hover {
     background: #4A5568;
     transform: translateY(-2px);
-    box-shadow: 0 0.5vw 1.2vw rgba(80, 141, 105, 0.4);
+    box-shadow: 0 0.5vw 1vw #5b64772e;
 }
 
 .btn-site {
@@ -170,7 +170,7 @@
 .btn-site:hover {
     background: #4A5568;
     transform: translateY(-2px);
-    box-shadow: 0 0.5vw 1.2vw rgba(80, 141, 105, 0.4);
+    box-shadow: 0 0.5vw 1vw #5b64772e;
 }
 
 /* ===================
@@ -201,18 +201,8 @@
     transition: all 0.3s ease;
     border-radius: 50%;
 }
-#Formulairecontact .wpcf7-submit {
-    background-color: #C77A66; 
-    color: #FFFFFF; 
-    border-radius: 5px;
-    padding: 12px 24px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
 
-#Formulairecontact .wpcf7-submit:hover {
-    background-color: #A85D4C; 
-}
+
 
 .nav-arrow:hover {
     color: #C77A66;

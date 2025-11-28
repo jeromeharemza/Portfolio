@@ -116,25 +116,54 @@ while (have_posts()) : the_post();
         
     </div>
     
-    <!-- NAVIGATION FLÈCHES -->
-    <div class="projet-navigation">
-        <?php if ($prev_post) : ?>
-            <a href="<?php echo get_permalink($prev_post); ?>" class="nav-arrow nav-prev" title="Projet précédent">
-                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M35 15L20 30L35 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-        <?php endif; ?>
-        
-        <?php if ($next_post) : ?>
-            <a href="<?php echo get_permalink($next_post); ?>" class="nav-arrow nav-next" title="Projet suivant">
-                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M25 15L40 30L25 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-        <?php endif; ?>
-    </div>
+  <!-- NAVIGATION FLÈCHES -->
+<div class="projet-navigation">
+    <?php 
     
+    $prev_post = get_previous_post();
+    $next_post = get_next_post();
+    
+    // Si pas de post précédent, prendre le dernier post publié
+    if (!$prev_post) {
+        $args = array(
+            'post_type' => get_post_type(),
+            'posts_per_page' => 1,
+            'order' => 'DESC',
+            'post_status' => 'publish'
+        );
+        $last_post = get_posts($args);
+        $prev_post = !empty($last_post) ? $last_post[0] : null;
+    }
+    
+    // Si pas de post suivant, prendre le premier post publié
+    if (!$next_post) {
+        $args = array(
+            'post_type' => get_post_type(),
+            'posts_per_page' => 1,
+            'order' => 'ASC',
+            'post_status' => 'publish'
+        );
+        $first_post = get_posts($args);
+        $next_post = !empty($first_post) ? $first_post[0] : null;
+    }
+    ?>
+    
+    <?php if ($prev_post) : ?>
+        <a href="<?php echo get_permalink($prev_post); ?>" class="nav-arrow nav-prev" title="Projet précédent">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35 15L20 30L35 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    <?php endif; ?>
+    
+    <?php if ($next_post) : ?>
+        <a href="<?php echo get_permalink($next_post); ?>" class="nav-arrow nav-next" title="Projet suivant">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 15L40 30L25 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    <?php endif; ?>
+</div>
 </main>
 
 <?php
